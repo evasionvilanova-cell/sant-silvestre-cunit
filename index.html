@@ -648,19 +648,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
  };
  const timer=setInterval(tick,1000);tick();
 
- // confeti daurat
+ // cel del cartell: punts, estrelles, flocs de neu i serpentines
  const c=document.getElementById('confeti');
  if(c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const x=c.getContext('2d');let W,H,P=[];
-  const size=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};
+  const x=c.getContext('2d');let W,H,dpr=Math.min(devicePixelRatio||1,2);
+  const size=()=>{W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
   const ro=new ResizeObserver(size);ro.observe(c);size();
-  const cols=['#f0b545','#f6efe1','#e0353d'];
-  for(let i=0;i<(innerWidth<600?70:130);i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,v:Math.random()*.0012+.0004,c:cols[i%3],w:Math.random()*6});
+  const gold='#f0b545',cream='#f6efe1',red='#e0353d',R=Math.random;
+  const mob=innerWidth<600,P=[];
+  const add=(n,f)=>{for(let i=0;i<n;i++)P.push(f())};
+  add(mob?40:75,()=>({t:'dot',x:R(),y:R(),r:R()*2+.6,v:R()*.0009+.0003,c:[gold,cream,red][R()*3|0],w:R()*6}));
+  add(mob?12:22,()=>({t:'star',x:R(),y:R(),r:R()*6+4,v:R()*.0003+.0001,c:R()<.7?cream:gold,w:R()*6,tw:R()*.04+.015}));
+  add(mob?10:18,()=>({t:'snow',x:R(),y:R(),r:R()*5+5,v:R()*.0007+.0003,c:cream,w:R()*6,a:R()*6,s:(R()-.5)*.01}));
+  add(mob?8:16,()=>({t:'strip',x:R(),y:R(),r:R()*4+5,v:R()*.0011+.0005,c:R()<.5?red:gold,w:R()*6,a:R()*6,s:(R()-.5)*.06}));
+  const star=(px,py,r)=>{x.beginPath();for(let i=0;i<8;i++){const ang=i*Math.PI/4,rr=i%2?r*.28:r;x.lineTo(px+Math.cos(ang)*rr,py+Math.sin(ang)*rr)}x.closePath();x.fill()};
+  const snow=(px,py,r,a)=>{x.save();x.translate(px,py);x.rotate(a);x.lineWidth=1.3;x.lineCap='round';x.beginPath();
+   for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.moveTo(0,0);x.lineTo(0,-r);x.moveTo(0,-r*.55);x.lineTo(r*.25,-r*.78);x.moveTo(0,-r*.55);x.lineTo(-r*.25,-r*.78)}
+   x.stroke();x.restore()};
   const draw=()=>{
    x.clearRect(0,0,W,H);
-   for(const p of P){p.y+=p.v;p.w+=.02;if(p.y>1)p.y=0;
-    x.globalAlpha=.75;x.fillStyle=p.c;x.beginPath();x.arc(p.x*W+Math.sin(p.w)*8,p.y*H,p.r,0,7);x.fill()}
-   requestAnimationFrame(draw)};
+   for(const p of P){
+    p.y+=p.v;p.w+=.02;if(p.y>1.03)p.y=-.03;
+    const px=p.x*W+Math.sin(p.w)*8,py=p.y*H;x.fillStyle=x.strokeStyle=p.c;
+    if(p.t==='dot'){x.globalAlpha=.75;x.beginPath();x.arc(px,py,p.r,0,7);x.fill()}
+    else if(p.t==='star'){p.w+=p.tw;x.globalAlpha=.35+.55*Math.abs(Math.sin(p.w));star(px,py,p.r)}
+    else if(p.t==='snow'){p.a+=p.s;x.globalAlpha=.55;snow(px,py,p.r,p.a)}
+    else{p.a+=p.s;x.globalAlpha=.85;x.save();x.translate(px,py);x.rotate(p.a);x.scale(1,Math.cos(p.w*2));x.fillRect(-p.r/2,-1.6,p.r,3.2);x.restore()}
+   }
+   x.globalAlpha=1;requestAnimationFrame(draw)};
   draw();
  }
 }
