@@ -31,7 +31,7 @@ h2{font-size:clamp(32px,5vw,48px);margin-bottom:24px}
 h3{font-size:26px}
 .wrap{max-width:1200px;margin:0 auto}
 .band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
-.alt{background:var(--bg2)}
+.alt{background:rgba(19,35,77,.55)}
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(12,24,56,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1300px;margin:0 auto}
@@ -46,7 +46,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(12,24,56,.92);backdrop-f
 .btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 /* hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 20%,#1d3478 0%,var(--bg) 65%)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 20%,rgba(29,52,120,.75) 0%,transparent 65%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;position:relative;z-index:1}
 .ed{color:var(--gold);font-weight:700;font-size:18px;margin:0 0 8px}
 .hero h1{font-size:clamp(52px,9vw,104px);line-height:.95}
@@ -60,7 +60,8 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .poster{justify-self:center;max-width:420px;width:100%}
 .poster img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 6px rgba(240,181,69,.25);transform:rotate(2deg)}
-#confeti{position:absolute;inset:0;pointer-events:none;z-index:0}
+#confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,footer,.sponsors{position:relative;z-index:1}
 /* proves */
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px}
@@ -184,6 +185,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 </style>
 </head>
 <body>
+<canvas id="confeti" aria-hidden="true"></canvas>
 <header>
  <div class="bar">
   <a class="brand" href="#inici">Sant Silvestre <span>Cunit</span></a>
@@ -202,7 +204,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 
 <main id="v-inici" class="view">
  <section class="hero band">
-  <canvas id="confeti" aria-hidden="true"></canvas>
   <div class="wrap">
    <div>
     <p class="ed">XXVI edició · Cursa solidària</p>
@@ -654,7 +655,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
   const size=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};
   const ro=new ResizeObserver(size);ro.observe(c);size();
   const cols=['#f0b545','#f6efe1','#e0353d'];
-  for(let i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,v:Math.random()*.0012+.0004,c:cols[i%3],w:Math.random()*6});
+  for(let i=0;i<(innerWidth<600?70:130);i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,v:Math.random()*.0012+.0004,c:cols[i%3],w:Math.random()*6});
   const draw=()=>{
    x.clearRect(0,0,W,H);
    for(const p of P){p.y+=p.v;p.w+=.02;if(p.y>1)p.y=0;
