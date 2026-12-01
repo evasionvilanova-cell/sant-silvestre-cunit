@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sant Silvestre Cunit 2026</title>
+<meta name="description" content="XXVI Sant Silvestre Cunit i Menuda Sant Silvestre. 31 de desembre de 2026. Cursa 5k, Marxa Nòrdica i curses infantils solidàries a benefici de La Marató de TV3.">
+<meta property="og:title" content="XXVI Sant Silvestre Cunit · 31 de desembre">
+<meta property="og:description" content="Cursa 5k, Marxa Nòrdica i Menuda Sant Silvestre. La darrera cursa de l'any, solidària amb La Marató de TV3.">
+<meta property="og:image" content="https://santsilvestrecunit.com/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: festiva i nocturna, però clara — un corredor ha de trobar hora, preu i inscripció en 5 segons.
+IDEA: el cartell de la cursa convertit en web: nit de Cap d'Any al passeig marítim de Cunit.
+PICTURE: el cartell oficial, gran, amb confeti daurat caient i un compte enrere.
+COLOUR and TYPE: blau nit del cartell, daurat i vermell Sant Silvestre; Anton per titulars, Rubik per text.
+LAYOUT: pestanyes Inici / Reglament; inici en bandes: proves, horaris, inscripcions, dorsals, categories, premis.
+*/
+:root{color-scheme:dark;--bg:#0c1838;--bg2:#13234d;--ink:#f6efe1;--mute:#b9c1d9;--gold:#f0b545;--red:#e0353d;--line:#2a3c6e;--card:#16285a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:24px}
+h3{font-size:26px}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.alt{background:var(--bg2)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(12,24,56,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1300px;margin:0 auto}
+.brand{font-family:Anton,sans-serif;font-size:22px;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand span{color:var(--gold)}
+.tabs{display:flex;gap:6px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:var(--gold);color:#1a1200}
+.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 20%,#1d3478 0%,var(--bg) 65%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;position:relative;z-index:1}
+.ed{color:var(--gold);font-weight:700;font-size:18px;margin:0 0 8px}
+.hero h1{font-size:clamp(52px,9vw,104px);line-height:.95}
+.hero h1 em{font-style:normal;color:var(--gold);display:block}
+.date{display:inline-block;margin:22px 0 8px;padding:8px 18px;background:var(--ink);color:var(--bg);font-family:Anton,sans-serif;font-size:clamp(22px,3vw,30px);border-radius:4px}
+.lead{font-size:18px;color:var(--mute);max-width:34em}
+.count{display:flex;gap:10px;margin:24px 0}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 4px;text-align:center;width:78px}
+.count b{display:block;font-family:Anton,sans-serif;font-size:34px;font-weight:400;color:var(--gold);line-height:1.1}
+.count small{font-size:13px;color:var(--mute)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.poster{justify-self:center;max-width:420px;width:100%}
+.poster img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 6px rgba(240,181,69,.25);transform:rotate(2deg)}
+#confeti{position:absolute;inset:0;pointer-events:none;z-index:0}
+/* proves */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.card .price{font-family:Anton,sans-serif;font-size:48px;color:var(--gold);line-height:1}
+.card .price small{font-family:Rubik,sans-serif;font-size:15px;color:var(--mute);margin-left:6px}
+.card ul{margin:0;padding-left:18px;color:var(--mute)}
+.card .btn{margin-top:auto}
+.tag{align-self:flex-start;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.solid{display:flex;gap:18px;align-items:center;margin-top:28px;padding:20px 24px;border:2px dashed var(--gold);border-radius:16px}
+.solid b{color:var(--gold)}
+/* horaris */
+.sched{list-style:none;margin:0;padding:0;max-width:760px}
+.sched li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.sched time{font-family:Anton,sans-serif;font-size:34px;color:var(--gold);white-space:nowrap}
+.sched strong{font-size:19px;display:block}
+.sched span{color:var(--mute)}
+/* info grid */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.facts{list-style:none;padding:0;margin:0}
+.facts li{padding:12px 0;border-bottom:1px solid var(--line)}
+.facts b{color:var(--gold)}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.days div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.days b{display:block;font-size:17px}
+.days span{color:var(--gold);white-space:nowrap}
+/* taules */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--gold);font-weight:500}
+td.n{white-space:nowrap}
+.pod{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.pod div{background:var(--card);border-radius:12px;padding:16px;border:1px solid var(--line)}
+.pod b{display:block;color:var(--gold)}
+/* reglament */
+.reg{max-width:820px;margin:0 auto}
+.reg .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px;padding:0;list-style:none}
+.reg .toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;color:var(--ink)}
+.reg article{padding:24px 0;border-top:1px solid var(--line)}
+.reg h3{color:var(--gold);margin-bottom:12px}
+.reg p,.reg li{color:#e4e0d6}
+.reg ul{padding-left:20px}
+.reg table{margin:8px 0 16px}
+.note{font-size:14px;color:var(--mute)}
+footer{background:#081028;padding:40px max(5vw,16px);color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.menu{display:none;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);font:500 16px Rubik,sans-serif;cursor:pointer}
+.menu:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tabs a{white-space:nowrap}
+.page-h{max-width:820px}
+.page-h p.lead{margin-top:12px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:32px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.info h3{font-size:24px;color:var(--gold);margin-bottom:8px}
+.info p{margin:0;color:#e4e0d6}
+.map{margin-top:32px;border:2px dashed var(--line);border-radius:16px;padding:40px 24px;text-align:center;color:var(--mute)}
+@media(max-width:1080px){
+ .menu{display:inline-flex}
+ .bar{position:relative}
+ .tabs{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:2px;background:var(--bg);padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(0,0,0,.4)}
+ .tabs.open{display:flex}
+ .tabs a{border-radius:10px}
+}
+@media(max-width:420px){.brand{font-size:19px}}
+.sponsors{background:#fff;padding:36px max(5vw,16px)}
+.sponsors .wrap{display:flex;flex-direction:column;align-items:center;gap:26px}
+.sponsors img{display:block;width:100%;height:auto;max-width:900px}
+.sponsors img.sup{max-width:780px}
+.sp-l{margin:0;color:#0c1838;font-weight:700;font-size:15px}
+.foot{align-items:flex-start!important}
+.years{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.years a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
+.years a:hover{border-color:var(--gold);color:var(--gold)}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .poster{max-width:320px;order:-1}
+ .bar .btn{display:none}
+ .count div{width:auto;flex:1}
+ .sched li{grid-template-columns:84px minmax(0,1fr);gap:12px}.sched time{font-size:28px}
+ .days{grid-template-columns:minmax(0,1fr)}
+ table{font-size:14px}
+}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--gold)}}
+@media(prefers-reduced-motion:reduce){#confeti{display:none}.btn{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <a class="brand" href="#inici">Sant Silvestre <span>Cunit</span></a>
+  <nav class="tabs" id="nav" aria-label="Seccions">
+   <a href="#inici" data-tab="inici">Inici</a>
+   <a href="#serveis" data-tab="serveis">Serveis</a>
+   <a href="#circuits" data-tab="circuits">Circuits</a>
+   <a href="#premis" data-tab="premis">Premis i obsequi</a>
+   <a href="#reglament" data-tab="reglament">Reglament</a>
+   <a href="#contacte" data-tab="contacte">Contacte</a>
+  </nav>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menú</button>
+  <a class="btn" href="https://sportmaniacs.com/es/services/inscription/xxvi-sant-silvestre-de-cunit-2026" target="_blank" rel="noopener">Inscriu-te</a>
+ </div>
+</header>
+
+<main id="v-inici" class="view">
+ <section class="hero band">
+  <canvas id="confeti" aria-hidden="true"></canvas>
+  <div class="wrap">
+   <div>
+    <p class="ed">XXVI edició · Cursa solidària</p>
+    <h1>Sant Silvestre <em>Cunit</em></h1>
+    <div class="date">Dijous 31 de desembre de 2026</div>
+    <p class="lead">La darrera cursa de l'any: 5k pel passeig, Marxa Nòrdica i la Menuda Sant Silvestre per als més petits. Tot el que recaptem va a La Marató de TV3.</p>
+    <div class="count" id="count" aria-label="Compte enrere fins a la sortida dels 5k">
+     <div><b id="cd-d">–</b><small>dies</small></div>
+     <div><b id="cd-h">–</b><small>hores</small></div>
+     <div><b id="cd-m">–</b><small>minuts</small></div>
+     <div><b id="cd-s">–</b><small>segons</small></div>
+    </div>
+    <div class="ctas">
+     <a class="btn" href="#proves">Proves i preus</a>
+     <a class="btn ghost" href="#reglament">Llegeix el reglament</a>
+     <a class="btn ghost" href="#premis">Premis</a>
+    </div>
+   </div>
+   <div class="poster"><img src="cartell.jpg" width="900" height="1205" alt="Cartell oficial de la XXVI Sant Silvestre Cunit i Menuda Sant Silvestre, 31 de desembre: cursa 5k, marxa nòrdica i cursa solidària"></div>
+  </div>
+ </section>
+
+ <section class="band" id="proves">
+  <div class="wrap">
+   <h2>Tria la teva prova</h2>
+   <div class="grid3">
+    <div class="card">
+     <span class="tag">17:30 h</span>
+     <h3>Cursa 5k</h3>
+     <div class="price">3 €<small>donatiu</small></div>
+     <ul><li>5 km, una volta</li><li>A partir de 14 anys</li><li>Temps màxim: 60 minuts</li><li>Màxim 800 participants</li></ul>
+     <a class="btn" href="https://sportmaniacs.com/es/services/inscription/xxvi-sant-silvestre-de-cunit-2026/6b0889a6-1348-452b-94d7-4177ac1f23f3" target="_blank" rel="noopener">Inscripció 5k</a>
+    </div>
+    <div class="card">
+     <span class="tag">17:00 h</span>
+     <h3>Menuda Sant Silvestre</h3>
+     <div class="price">1 €<small>donatiu</small></div>
+     <ul><li>De 2 a 13 anys</li><li>300 m, 600 m o 1.000 m segons l'edat</li><li>Sense classificació: regal per a tothom</li><li>Màxim 200 participants</li></ul>
+     <a class="btn" href="https://sportmaniacs.com/es/services/inscription/xxvi-sant-silvestre-de-cunit-2026/6b0889a7-05d8-475b-a4f8-48d3ac1f23f3" target="_blank" rel="noopener">Inscripció Menuda</a>
+    </div>
+    <div class="card">
+     <span class="tag">Categoria única</span>
+     <h3>Marxa Nòrdica</h3>
+     <div class="price">3 €<small>donatiu</small></div>
+     <ul><li>5 km, recorregut de la Sant Silvestre</li><li>Premi 1a femenina i 1r masculí</li><li>Obsequi per a tots els participants</li></ul>
+     <a class="btn" href="https://sportmaniacs.com/es/services/inscription/auth/xxvi-sant-silvestre-de-cunit-2026/6b0889a7-7224-4b3b-bdf9-4bf4ac1f23f3" target="_blank" rel="noopener">Inscripció Marxa Nòrdica</a>
+    </div>
+   </div>
+   <div class="solid">
+    <p style="margin:0">Totes les inscripcions són un <b>donatiu a benefici de La Marató de TV3</b>. Correm per acabar l'any fent esport i ajudant: no prioritzem els resultats, sinó la festa.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="band alt" id="horaris">
+  <div class="wrap">
+   <h2>Horaris del 31 de desembre</h2>
+   <ol class="sched">
+    <li><time>17:00</time><div><strong>Curses infantils</strong><span>Quan acabi una categoria començarà la següent</span></div></li>
+    <li><time>17:30</time><div><strong>Sortida 5k i Marxa Nòrdica</strong><span>Zona de sortida i arribada amb cronometratge</span></div></li>
+    <li><time>18:30</time><div><strong>Entrega de premis</strong><span>Generals, categories, locals i Marxa Nòrdica</span></div></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="band" id="inscripcions">
+  <div class="wrap two">
+   <div>
+    <h2>Inscripcions</h2>
+    <ul class="facts">
+     <li>Només <b>online</b>, fins al <b>27 de desembre a les 22:00 h</b> o fins a exhaurir les 1.000 places</li>
+     <li>Si t'inscrius <b>abans de l'11 de desembre</b>, pots triar la talla de la samarreta commemorativa</li>
+     <li>Després d'aquesta data, la talla anirà segons l'estoc disponible</li>
+     <li><b>No hi haurà inscripcions</b> la tarda de la cursa</li>
+     <li>Els menors necessiten l'autorització del pare, mare o tutor/a</li>
+    </ul>
+    <p style="margin-top:24px"><a class="btn gold" href="https://sportmaniacs.com/es/services/inscription/xxvi-sant-silvestre-de-cunit-2026" target="_blank" rel="noopener">Anar a les inscripcions</a></p>
+   </div>
+   <div>
+    <h2>Recollida de dorsals</h2>
+    <p style="margin:0">Complex Esportiu <b>Els Joncs</b> · Avda. Sitges s/n, Cunit · Tel. 977 159 266</p>
+    <div class="days">
+     <div><b>Dilluns 28/12</b><span>14:00 – 21:00 h</span></div>
+     <div><b>Dimarts 29/12</b><span>9:00 – 21:00 h</span></div>
+     <div><b>Dimecres 30/12</b><span>9:00 – 21:00 h</span></div>
+     <div><b>Dijous 31/12</b><span>9:00 – 13:00 h</span></div>
+    </div>
+    <p class="note">El xip va integrat al dorsal. Porta'l davant i ben visible. Al pavelló hi ha guarda-roba, vestidors i dutxes.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="band alt" id="categories">
+  <div class="wrap two">
+   <div>
+    <h2>Menuda Sant Silvestre</h2>
+    <table class="stack">
+     <thead><tr><th>Categoria</th><th>Nascuts</th><th>Distància</th></tr></thead>
+     <tbody>
+      <tr><td>Barrufets</td><td class="n">2021–2024</td><td class="n">300 m</td></tr>
+      <tr><td>Prebenjamí</td><td class="n">2019–2020</td><td class="n">300 m</td></tr>
+      <tr><td>Benjamí</td><td class="n">2017–2018</td><td class="n">600 m</td></tr>
+      <tr><td>Aleví</td><td class="n">2015–2016</td><td class="n">1.000 m</td></tr>
+      <tr><td>Infantil</td><td class="n">2013–2014</td><td class="n">1.000 m</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div>
+    <h2>Categories 5k</h2>
+    <table class="stack">
+     <thead><tr><th>Categoria</th><th>Nascuts</th></tr></thead>
+     <tbody>
+      <tr><td>Sènior</td><td class="n">2012 – 1987</td></tr>
+      <tr><td>Veterà 1</td><td class="n">1986 – 1977</td></tr>
+      <tr><td>Veterà 2</td><td class="n">1976 – 1967</td></tr>
+      <tr><td>Veterà 3</td><td class="n">1966 – 1957</td></tr>
+      <tr><td>Veterà 4</td><td class="n">Abans de 1956</td></tr>
+      <tr><td>Local</td><td>Empadronats a Cunit</td></tr>
+      <tr><td>Marxa Nòrdica</td><td>Categoria única</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+</main>
+
+<main id="v-serveis" class="band view" hidden>
+ <div class="wrap">
+  <div class="page-h"><h2>Serveis</h2><p class="lead">Tot el que tens a la teva disposició el dia de la cursa i els dies previs.</p></div>
+  <div class="info">
+   <div><h3>Guarda-roba</h3><p>Al Pavelló Els Joncs. Deixa-hi la bossa abans de la sortida.</p></div>
+   <div><h3>Vestidors i dutxes</h3><p>Al Pavelló Els Joncs, per canviar-te abans i dutxar-te després de córrer.</p></div>
+   <div><h3>Recollida de dorsals</h3><p>Complex Esportiu Els Joncs: dilluns 28/12 de 14 a 21 h, dimarts 29 i dimecres 30/12 de 9 a 21 h i dijous 31/12 de 9 a 13 h.</p></div>
+   <div><h3>Cronometratge amb xip</h3><p>Xip d'un sol ús integrat al dorsal. Classificació per temps a l'arribada, general i per categories.</p></div>
+   <div><h3>Servei sanitari</h3><p>La prova compta amb servei sanitari durant tota la cursa.</p></div>
+   <div><h3>Assegurança</h3><p>L'organització disposa d'una assegurança de responsabilitat civil segons la legislació vigent.</p></div>
+   <div><h3>Control del recorregut</h3><p>Policia Local i Protecció Civil s'encarreguen del control del trànsit.</p></div>
+   <div><h3>Classificacions</h3><p>Es publicaran a <a href="https://sportmaniacs.com" target="_blank" rel="noopener">sportmaniacs.com</a>.</p></div>
+  </div>
+ </div>
+</main>
+
+<main id="v-circuits" class="band view" hidden>
+ <div class="wrap">
+  <div class="page-h"><h2>Circuits</h2><p class="lead">Un recorregut de 5 km a una sola volta i curses curtes per als més petits.</p></div>
+  <div class="info">
+   <div><h3>Cursa 5k</h3><p>5 km, una volta. Sortida a les 17:30 h. Temps màxim: 60 minuts. A partir de 14 anys.</p></div>
+   <div><h3>Marxa Nòrdica</h3><p>Mateix recorregut de 5 km i mateixa sortida a les 17:30 h. Categoria única.</p></div>
+   <div><h3>Menuda Sant Silvestre</h3><p>A partir de les 17:00 h, una categoria darrere l'altra:<br>Barrufets i prebenjamins: 300 m<br>Benjamins: 600 m<br>Alevins i infantils: 1.000 m</p></div>
+  </div>
+  <div class="map"><strong style="color:var(--ink)">Mapa del recorregut</strong><br>Properament publicarem el mapa amb el traçat de la cursa.</div>
+  <p class="note" style="margin-top:16px">Recorda: cada participant té el deure de conèixer el recorregut de la cursa.</p>
+ </div>
+</main>
+
+<main id="v-premis" class="band view" hidden>
+ <div class="wrap">
+  <div class="page-h"><h2>Premis i obsequi</h2><p class="lead">Premis, trofeus i/o medalles per als guanyadors generals i de cada categoria, i un obsequi per a tothom.</p></div>
+  <div class="pod">
+    <div><b>General</b>1r, 2n i 3r femení i masculí</div>
+    <div><b>Per categoria</b>1a femenina i 1r masculí (Sènior i Veterà 1 a 4)</div>
+    <div><b>Local</b>1r, 2n i 3r femení i masculí</div>
+    <div><b>Marxa Nòrdica</b>1a femenina i 1r masculí</div>
+    <div><b>Curses infantils</b>Sense classificació: regal per a tots els participants</div>
+    <div><b>Tothom</b>Obsequi commemoratiu de la prova</div>
+   </div>
+  <div class="info">
+   <div><h3>Samarreta commemorativa</h3><p>Tots els participants tindran un obsequi de la prova. Si t'inscrius fins a l'11 de desembre, pots triar la talla de la samarreta; després, anirà segons l'estoc.</p></div>
+   <div><h3>Curses infantils</h3><p>Sense classificació ni guanyadors: regal per a tots els participants. Premiem la participació i no el resultat (ja tindran temps de competir!).</p></div>
+   <div><h3>Entrega de premis</h3><p>A les 18:30 h. L'organització pot demanar documentació que acrediti l'edat i el domicili.</p></div>
+  </div>
+ </div>
+</main>
+
+<main id="v-contacte" class="band view" hidden>
+ <div class="wrap">
+  <div class="page-h"><h2>Contacte</h2><p class="lead">Tens dubtes sobre la inscripció, els dorsals o la cursa? Escriu-nos.</p></div>
+  <div class="info">
+   <div><h3>Correu electrònic</h3><p><a href="mailto:esports@cunit.cat">esports@cunit.cat</a></p></div>
+   <div><h3>Complex Esportiu Els Joncs</h3><p>Avda. Sitges s/n, Cunit<br>Tel. 977 159 266<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Complex+Esportiu+Els+Joncs+Cunit" target="_blank" rel="noopener">Com arribar-hi</a></p></div>
+   <div><h3>Inscripcions</h3><p>Online fins al 27 de desembre a les 22:00 h a <a href="https://sportmaniacs.com/es/services/inscription/xxvi-sant-silvestre-de-cunit-2026" target="_blank" rel="noopener">Sportmaniacs</a>.</p></div>
+  </div>
+ </div>
+</main>
+
+<main id="v-reglament" class="band view" hidden>
+ <div class="reg">
+  <h2>Reglament XXVI Sant Silvestre Cunit 2026</h2>
+  <ul class="toc" id="toc"></ul>
+
+  <article id="art-1"><h3>Article 1 · Presentació</h3>
+   <p>El dijous 31 de desembre de 2026 es celebrarà la "XXVI Sant Silvestre Cunit" i la "Menuda Sant Silvestre".</p>
+   <ul><li>17:00 h: Proves infantils (quan acabi una categoria començarà la següent).</li><li>17:30 h: Sortida 5k i Marxa Nòrdica.</li><li>18:30 h: Entrega de premis.</li></ul>
+  </article>
+
+  <article id="art-2"><h3>Article 2 · Distàncies</h3>
+   <p>La prova es disputa sobre un recorregut de 5 km fent (1 volta) i les curses infantils seran de 300 m per barrufets; 600 m per prebenjamins i benjamins; 1000 m per alevins i infantil.</p>
+  </article>
+
+  <article id="art-3"><h3>Article 3 · Edat</h3>
+   <p>Poden prendre part totes aquelles persones que així ho desitgin, sense distinció de nacionalitat o sexe, sempre i quan s'hagin inscrit correctament, tant en temps com en forma.</p>
+   <p>L'edat mínima per participar és de 14 anys pels 5k i 2 anys per la Menuda Sant Silvestre.</p>
+  </article>
+
+  <article id="art-4"><h3>Article 4 · Categories</h3>
+   <p><strong>Menuda Sant Silvestre</strong></p>
+   <ul><li>BARRUFETS (2021-2024) de 2 a 5 anys: 300 m</li><li>PRE BENJAMÍ (2019-2020) 6-7 anys: 300 m</li><li>BENJAMÍ (2017-2018) 8-9 anys: 600 m</li><li>ALEVÍ (2015-2016) 10-11 anys: 1000 m</li><li>INFANTIL (2013-2014) 12-13 anys: 1000 m</li></ul>
+   <p><strong>Sant Silvestre 5k</strong></p>
+   <ul><li>SENIOR: Nascuts entre 2012 i 1987</li><li>VETERÀ 1: Nascuts entre 1986 i 1977</li><li>VETERÀ 2: Nascuts entre 1976 i 1967</li><li>VETERÀ 3: Nascuts entre 1966 i 1957</li><li>VETERÀ 4: Nascuts abans de 1956</li><li>LOCAL: Categoria única</li><li>MARXA NÒRDICA: Categoria única</li></ul>
+  </article>
+
+  <article id="art-5"><h3>Article 5 · Autorització i responsabilitat</h3>
+   <p>En cas dels menors d'edat, es necessita l'autorització expressa del pare/mare o tutor/a.</p>
+   <p>Cada participant prendrà part a la cursa sota la seva responsabilitat i haurà de disposar d'un nivell de condició física i de salut suficient per afrontar-la.</p>
+   <p>L'organització disposa d'una assegurança de responsabilitat civil segons la legislació vigent.</p>
+  </article>
+
+  <article id="art-6"><h3>Article 6 · Temps de tall</h3>
+   <p>El temps màxim per completar el recorregut serà de 60 minuts per la prova de 5 km.</p>
+  </article>
+
+  <article id="art-7"><h3>Article 7 · Inscripcions</h3>
+   <p>Fins el 27 de desembre de 2026 (22:00 h), únicament online: www.santsilvestrecunit.com</p>
+   <p>o</p>
+   <p>Fins arribar als 1000 participants entre totes les categories (800 participants en la Sant Silvestre 5k i 200 participants en la Menuda Sant Silvestre).</p>
+   <p>La mateixa tarda del dia de la cursa no es faran inscripcions.</p>
+   <p>Les inscripcions realitzades fins a l'11 de desembre podran escollir la talla de la samarreta que donarem com obsequi commemoratiu. Les que es realitzin després d'aquesta data no tindran garantit el tallatge, aquest anirà segons la disposició de talles en estoc.</p>
+   <p>Online: <a href="https://sportmaniacs.com/es/services/inscription/xxvi-sant-silvestre-de-cunit-2026" target="_blank" rel="noopener">www.sportmaniacs.com</a></p>
+  </article>
+
+  <article id="art-8"><h3>Article 8 · Preu</h3>
+   <p><strong>Menuda Sant Silvestre:</strong> 1 € (donatiu a benefici de La Marató de TV3)</p>
+   <p><strong>Sant Silvestre 5k:</strong> 3 € (donatiu a benefici de La Marató de TV3)</p>
+   <p><strong>Marxa Nòrdica:</strong> 3 € (donatiu a benefici de La Marató de TV3)</p>
+   <p>Per tal de formalitzar la inscripció i la recollida del dorsal, cada corredor haurà d'omplir el formulari d'inscripció i realitzar el pagament corresponent.</p>
+  </article>
+
+  <article id="art-9"><h3>Article 9 · Recollida dorsals</h3>
+   <p>El dorsal es donarà al Complex Esportiu Els Joncs de Cunit. Avda. Sitges s/n. Tel.: 977 159 266</p>
+   <p><strong>Dies i horaris</strong></p>
+   <ul><li>Dilluns 28/12 (14 a 21 h, Els Joncs)</li><li>Dimarts 29/12 (9 a 21 h, Els Joncs)</li><li>Dimecres 30/12 (9 a 21 h, Els Joncs)</li><li>Dijous 31/12 (9 a 13 h, Els Joncs)</li></ul>
+  </article>
+
+  <article id="art-10"><h3>Article 10 · Control de temps</h3>
+   <p>Cursa cronometrada.</p>
+   <p>Sistema de cronometratge amb xips integrats als dorsals d'un sol ús, no sent vàlids altres sistemes de xips.</p>
+   <p>L'organització disposarà de cronometratge a la zona de sortida-arribada. A l'arribada es realitzarà la classificació per temps, general i de cada categoria establerta.</p>
+   <p>El dorsal ha d'anar col·locat a la part del davant de la samarreta i molt visible; en cas contrari, serà motiu de desqualificació.</p>
+   <p>En cap cas es permetrà córrer la cursa sense dorsal.</p>
+  </article>
+
+  <article id="art-11"><h3>Article 11 · Classificacions</h3>
+   <p>Les classificacions de la cursa es publicaran a la web: <a href="https://sportmaniacs.com" target="_blank" rel="noopener">www.sportmaniacs.com</a></p>
+  </article>
+
+  <article id="art-12"><h3>Article 12 · Premis i obsequi</h3>
+   <p>S'entregaran premis, trofeus i/o medalles als guanyadors generals de la prova i de cada categoria.</p>
+   <ul>
+    <li>GENERAL: Guanyadors de la prova (1r, 2n i 3r femení i masculí)</li>
+    <li>SENIOR: Nascuts entre 2012 i 1987 (1a femenina i 1r masculí)</li>
+    <li>VETERÀ 1: Nascuts entre 1986 i 1977 (1a femenina i 1r masculí)</li>
+    <li>VETERÀ 2: Nascuts entre 1976 i 1967 (1a femenina i 1r masculí)</li>
+    <li>VETERÀ 3: Nascuts entre 1966 i 1957 (1a femenina i 1r masculí)</li>
+    <li>VETERÀ 4: Nascuts abans de 1956 (1a femenina i 1r masculí)</li>
+    <li>LOCAL (empadronats a Cunit): 1r, 2n i 3r femení i masculí</li>
+    <li>MARXA NÒRDICA: Categoria única (1a femenina i 1r masculí)</li>
+    <li>CURSES INFANTILS: NO tindran classificació ni guanyadors, hi haurà regals per tots els participants, fomentant els valors intrínsecs de l'esport i premiant la participació i no el resultat (ja tindran temps de competir!!).</li>
+   </ul>
+   <p>Tots/es els participants tindran un obsequi de la prova.</p>
+   <p>L'Organització podrà sol·licitar la documentació on consti l'edat i el domicili dels participants. El participant, en cas de negar-se a lliurar els documents que ho acreditin, podrà ser desqualificat.</p>
+  </article>
+
+  <article id="art-13"><h3>Article 13 · Serveis</h3>
+   <p>Guarda-roba, vestidors i dutxes (Pavelló Els Joncs).</p>
+  </article>
+
+  <article id="art-14"><h3>Article 14 · Control</h3>
+   <p>L'organització disposa de vehicles pel control i seguiment de la prova amb la deguda identificació. Les bicicletes i vehicles motoritzats que no pertanyin a l'organització queden prohibits durant la cursa.</p>
+   <p>El control de trànsit en el recorregut correspon a la Policia Local i Protecció Civil.</p>
+  </article>
+
+  <article id="art-15"><h3>Article 15 · Reglament</h3>
+   <ul>
+    <li>El participant té el deure de conèixer el recorregut de la cursa.</li>
+    <li>L'organització no es fa responsable de les lesions o accidents que els atletes puguin patir en el transcurs de la cursa.</li>
+    <li>Tota persona que incompleixi la normativa de l'organització serà retirada de la classificació oficial.</li>
+    <li>L'organització pot demanar el DNI o similar per la comprovació d'identitat i edat de l'atleta.</li>
+    <li>La prova comptarà amb un servei sanitari.</li>
+    <li>El fet d'inscriure's implica l'acceptació d'aquest reglament i el compromís de no avançar-se en el moment de la sortida, cobrir el recorregut complet i respectar els participants i el personal auxiliar implicat en l'organització.</li>
+    <li>L'organització no es fa responsable dels perjudicis físics/morals i/o materials que puguin esdevenir els participants i els espectadors al llarg de la competició, restant sota la seva responsabilitat l'estat de salut per la participació.</li>
+    <li>Els participants a la cursa renuncien a tota acció legal que pugui derivar-se de la participació a l'esdeveniment.</li>
+    <li>Els participants autoritzen a l'organització de l'esdeveniment la gravació total o parcial de la seva participació mitjançant fotografies, pel·lícules, televisió, ràdio o qualsevol altre mitjà i cedeixen tots els drets relatius a la seva explotació comercial i publicitària que considerin oportú exercir, sense dret a percebre compensació econòmica.</li>
+    <li>Desqualificacions: el servei mèdic de la competició, el director tècnic i els organitzadors estaran qualificats per desqualificar i retirar durant la prova:
+     <ul><li>Qualsevol atleta que manifesti un mal estat físic.</li><li>Tot atleta que no realitzi el recorregut complet.</li><li>L'atleta que manifesti un comportament no esportiu o es reiteri en protestes davant l'organització, al marge del que està establert a l'article 12 d'aquest reglament, o no acati la resolució del comitè organitzador.</li></ul>
+    </li>
+    <li>Les reclamacions relatives a la classificació s'hauran de fer per escrit al Comitè Organitzador i s'haurà d'adjuntar la quantitat de 20 €. Aquesta quantitat restarà en dipòsit fins que el mencionat Comitè resolgui sobre la reclamació presentada, amb el temps necessari per efectuar les comprovacions i consultes oportunes. Només si el veredicte emès considera la reclamació justificada, es procedirà a tornar la quantitat dipositada. El participant que no s'ajusti a aquest procés podrà ser desqualificat en aplicació de l'article 15 d'aquest reglament.</li>
+    <li>L'atleta, pel fet de formalitzar la inscripció, accepta aquest reglament.</li>
+    <li>La seva interpretació i allò que no quedi expressament regulat serà decidit per la Comissió organitzadora.</li>
+   </ul>
+   <p>Es recorda el caràcter lúdic i festiu de la prova, l'esperit solidari, el que implica la finalitat de la diversió i la celebració del fi d'any fent esport: no prioritzem els resultats i la competició.</p>
+  </article>
+ </div>
+</main>
+
+<section class="sponsors" aria-label="Organitzadors i patrocinadors">
+ <div class="wrap">
+  <p class="sp-l">Organitzen</p>
+  <img src="logos-organitzen.png" width="1230" height="165" alt="Ajuntament de Cunit, Cunit Viu l'esport, Cunit i Complex Esportiu Municipal Els Joncs" loading="lazy">
+  <img class="sup" src="logos-suport.png" width="1145" height="110" alt="Amb el suport de: Diputació de Tarragona, Transtriatlon i Esportcat" loading="lazy">
+ </div>
+</section>
+
+<footer>
+ <div class="wrap foot">
+  <div><strong style="color:var(--ink)">XXVI Sant Silvestre Cunit</strong><br>La darrera cursa de l'any<br><br>Contacte: <a href="mailto:esports@cunit.cat">esports@cunit.cat</a><br>Els Joncs: 977 159 266</div>
+  <div>
+   <strong style="color:var(--ink)">Classificacions d'anys anteriors</strong>
+   <div class="years">
+    <a href="https://sportmaniacs.com/ca/services/inscription/xxv-sant-silvestre-de-cunit-2025" target="_blank" rel="noopener">2025</a>
+    <a href="https://sportmaniacs.com/es/races/xxiv-sant-silvestre-cunit/67742896-4304-4821-9637-442bac1f1fcd/results#summary" target="_blank" rel="noopener">2024</a>
+    <a href="https://sportmaniacs.com/es/races/xxiii-sant-silvestre-de-cunit-2023" target="_blank" rel="noopener">2023</a>
+    <a href="https://sportmaniacs.com/es/races/xxii-sant-silvestre-de-cunit" target="_blank" rel="noopener">2022</a>
+   </div>
+  </div>
+  <div>© 2026 Sant Silvestre Cunit</div>
+ </div>
+</footer>
+
+<script>
+{
+ const views=[...document.querySelectorAll('.view')];
+ const tabs=[...document.querySelectorAll('[data-tab]')];
+ const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn');
+ const close=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+ mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',String(o))});
+ const route=()=>{
+  const h=location.hash.slice(1)||'inici';
+  let target=document.getElementById('v-'+h);
+  const el=target?null:document.getElementById(h);
+  if(!target)target=(el&&el.closest('.view'))||document.getElementById('v-inici');
+  views.forEach(v=>v.hidden=v!==target);
+  const name=target.id.slice(2);
+  tabs.forEach(t=>{if(t.dataset.tab===name)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  close();
+  if(el&&!el.classList.contains('view'))el.scrollIntoView();else window.scrollTo(0,0);
+ };
+ addEventListener('hashchange',route);route();
+
+ // índex del reglament
+ document.getElementById('toc').innerHTML=[...document.querySelectorAll('.reg article')].map((a,i)=>`<li><a href="#${a.id}">Art. ${i+1}</a></li>`).join('');
+
+ // compte enrere (sortida 5k: 31/12/2026 17:30 hora peninsular)
+ const goal=new Date('2026-12-31T17:30:00+01:00').getTime();
+ const set=(id,v)=>{document.getElementById(id).textContent=v};
+ const tick=()=>{
+  let s=Math.max(0,Math.floor((goal-Date.now())/1000));
+  if(s===0){document.getElementById('count').innerHTML='<div style="width:auto;padding:12px 20px"><b>Bona cursa i bon any!</b></div>';clearInterval(timer);return}
+  set('cd-d',Math.floor(s/86400));set('cd-h',String(Math.floor(s%86400/3600)).padStart(2,'0'));
+  set('cd-m',String(Math.floor(s%3600/60)).padStart(2,'0'));set('cd-s',String(s%60).padStart(2,'0'));
+ };
+ const timer=setInterval(tick,1000);tick();
+
+ // confeti daurat
+ const c=document.getElementById('confeti');
+ if(c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const x=c.getContext('2d');let W,H,P=[];
+  const size=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};
+  const ro=new ResizeObserver(size);ro.observe(c);size();
+  const cols=['#f0b545','#f6efe1','#e0353d'];
+  for(let i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,v:Math.random()*.0012+.0004,c:cols[i%3],w:Math.random()*6});
+  const draw=()=>{
+   x.clearRect(0,0,W,H);
+   for(const p of P){p.y+=p.v;p.w+=.02;if(p.y>1)p.y=0;
+    x.globalAlpha=.75;x.fillStyle=p.c;x.beginPath();x.arc(p.x*W+Math.sin(p.w)*8,p.y*H,p.r,0,7);x.fill()}
+   requestAnimationFrame(draw)};
+  draw();
+ }
+}
+</script>
+</body>
+</html>
