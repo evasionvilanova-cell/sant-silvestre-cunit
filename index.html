@@ -572,7 +572,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
    const j=await r.json().catch(()=>({}));
    if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);
    f.reset();out.className='fmsg ok';out.textContent='Missatge enviat! Et respondrem a '+d.email+' tan aviat com puguem.';
-  }catch(err){out.className='fmsg err';out.textContent="No s'ha pogut enviar. Torna-ho a provar o escriu directament a esports@cunit.cat.";}
+  }catch(err){
+   const m=String(err&&err.message||'');
+   out.className='fmsg err';
+   out.textContent=/activat/i.test(m)?"El formulari encara no està activat. Revisa el correu esports@cunit.cat i confirma l'activació de FormSubmit.":"No s'ha pogut enviar ("+m+"). Torna-ho a provar o escriu directament a esports@cunit.cat.";
+  }
   btn.disabled=false;
  });
 
