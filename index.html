@@ -149,6 +149,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .fmsg{margin:0;min-height:1.5em}.fmsg.ok{color:#7ddc9a}.fmsg.err{color:#ff8a8f}
 @media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.cform .btn{justify-self:stretch}}
+.circ{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.circ.big{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:32px}
+.zoom{display:block;padding:0;border:0;background:#000;cursor:zoom-in;width:100%}
+.zoom img{display:block;width:100%;height:auto;transition:transform .3s}
+.circ.big .zoom img{height:100%;object-fit:cover}
+.zoom:hover img{transform:scale(1.03)}
+.zoom:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.ctext{padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.ctext p{margin:0;color:var(--mute)}
+.ctext dl{margin:0;display:grid;gap:10px}
+.ctext dt{color:var(--gold);font-size:14px;font-weight:500}
+.ctext dd{margin:0}
+.sub{font-size:28px;margin:48px 0 10px}
+.kids{margin-top:20px}
+#lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+#lb::backdrop{background:rgba(5,10,25,.88)}
+#lb img{display:block;max-width:96vw;max-height:90vh;border-radius:10px}
+.lbx{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:20px;cursor:pointer}
+@media(max-width:900px){.circ.big{grid-template-columns:minmax(0,1fr)}}
 [hidden]{display:none!important}
 @media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){
@@ -329,16 +348,43 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 
 <main id="v-circuits" class="band view" hidden>
  <div class="wrap">
-  <div class="page-h"><h2>Circuits</h2><p class="lead">Un recorregut de 5 km a una sola volta i curses curtes per als més petits.</p></div>
-  <div class="info">
-   <div><h3>Cursa 5k</h3><p>5 km, una volta. Sortida a les 17:30 h. Temps màxim: 60 minuts. A partir de 14 anys.</p></div>
-   <div><h3>Marxa Nòrdica</h3><p>Mateix recorregut de 5 km i mateixa sortida a les 17:30 h. Categoria única.</p></div>
-   <div><h3>Menuda Sant Silvestre</h3><p>A partir de les 17:00 h, una categoria darrere l'altra:<br>Barrufets i prebenjamins: 300 m<br>Benjamins: 600 m<br>Alevins i infantils: 1.000 m</p></div>
+  <div class="page-h"><h2>Circuits</h2><p class="lead">Sortida i arribada a l'arc del Complex Esportiu Els Joncs, al costat de la zona d'entrega de dorsals i de premis. Toca qualsevol mapa per veure'l més gran.</p></div>
+
+  <article class="circ big">
+   <button class="zoom" data-img="circuit-5k.jpg" data-alt="Mapa del circuit de 5 km"><img src="circuit-5k.jpg" width="768" height="474" alt="Mapa del circuit de 5 km de la Sant Silvestre Cunit, amb sortida a Els Joncs i recorregut fins al passeig marítim i la Platja de Cunit" loading="lazy"></button>
+   <div class="ctext">
+    <span class="tag">17:30 h</span>
+    <h3>Cursa 5k i Marxa Nòrdica</h3>
+    <dl>
+     <div><dt>Distància</dt><dd>5 km, una volta</dd></div>
+     <div><dt>Sortida i arribada</dt><dd>Arc d'Els Joncs</dd></div>
+     <div><dt>Recorregut</dt><dd>Pel costat de la via del tren fins al passeig marítim i tram per la platja de Cunit, amb anada i tornada</dd></div>
+     <div><dt>Temps màxim</dt><dd>60 minuts</dd></div>
+    </dl>
+   </div>
+  </article>
+
+  <h3 class="sub">Menuda Sant Silvestre · a partir de les 17:00 h</h3>
+  <p class="note" style="margin-top:0">Tots els circuits infantils surten de l'arc d'Els Joncs, van pel camí paral·lel a la via i giren al punt marcat amb la fletxa vermella per tornar a l'arribada.</p>
+  <div class="grid3 kids">
+   <article class="circ">
+    <button class="zoom" data-img="circuit-300.jpg" data-alt="Mapa del circuit infantil de 300 m"><img src="circuit-300.jpg" width="768" height="452" alt="Mapa del circuit de 300 m de la Menuda Sant Silvestre" loading="lazy"></button>
+    <div class="ctext"><h3>300 m</h3><p>Barrufets (2021–2024) i prebenjamins (2019–2020)</p></div>
+   </article>
+   <article class="circ">
+    <button class="zoom" data-img="circuit-600.jpg" data-alt="Mapa del circuit infantil de 600 m"><img src="circuit-600.jpg" width="768" height="474" alt="Mapa del circuit de 600 m de la Menuda Sant Silvestre" loading="lazy"></button>
+    <div class="ctext"><h3>600 m</h3><p>Benjamins (2017–2018)</p></div>
+   </article>
+   <article class="circ">
+    <button class="zoom" data-img="circuit-1000.jpg" data-alt="Mapa del circuit infantil de 1000 m"><img src="circuit-1000.jpg" width="768" height="432" alt="Mapa del circuit de 1000 m de la Menuda Sant Silvestre" loading="lazy"></button>
+    <div class="ctext"><h3>1.000 m</h3><p>Alevins (2015–2016) i infantils (2013–2014)</p></div>
+   </article>
   </div>
-  <div class="map"><strong style="color:var(--ink)">Mapa del recorregut</strong><br>Properament publicarem el mapa amb el traçat de la cursa.</div>
-  <p class="note" style="margin-top:16px">Recorda: cada participant té el deure de conèixer el recorregut de la cursa.</p>
+  <p class="note" style="margin-top:20px">Recorda: cada participant té el deure de conèixer el recorregut de la cursa.</p>
  </div>
 </main>
+
+<dialog id="lb" aria-label="Mapa ampliat"><button class="lbx" id="lbx" aria-label="Tancar">✕</button><img id="lbimg" alt=""></dialog>
 
 <main id="v-premis" class="band view" hidden>
  <div class="wrap">
@@ -579,6 +625,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
   }
   btn.disabled=false;
  });
+
+
+ // mapes ampliables
+ const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+ document.querySelectorAll('.zoom').forEach(b=>b.addEventListener('click',()=>{
+  lbimg.src=b.dataset.img;lbimg.alt=b.dataset.alt;
+  if(lb.showModal)lb.showModal();else window.open(b.dataset.img,'_blank');
+ }));
+ document.getElementById('lbx').addEventListener('click',()=>lb.close());
+ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 
  // compte enrere (sortida 5k: 31/12/2026 17:30 hora peninsular)
  const goal=new Date('2026-12-31T17:30:00+01:00').getTime();
