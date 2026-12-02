@@ -134,22 +134,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 .years{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .years a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
 .years a:hover{border-color:var(--gold);color:var(--gold)}
-.cform{margin-top:32px;max-width:760px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
-.cform h3{color:var(--gold);font-size:28px}
-.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.cform label{display:grid;gap:6px;font-weight:500;font-size:15px}
-.cform .opt{color:var(--mute);font-weight:400}
-.cform input,.cform select,.cform textarea{font:16px Rubik,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
-.cform textarea{resize:vertical}
-.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
-.cform [aria-invalid=true]{border-color:var(--red)}
-.cform .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--mute)}
-.cform .chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--gold)}
-.cform .btn{justify-self:start;border:0;cursor:pointer;font:700 16px Rubik,sans-serif}
-.cform .btn[disabled]{opacity:.6;cursor:wait}
-.hp{position:absolute;left:-9999px;width:1px;height:1px}
-.fmsg{margin:0;min-height:1.5em}.fmsg.ok{color:#7ddc9a}.fmsg.err{color:#ff8a8f}
-@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.cform .btn{justify-self:stretch}}
 .circ{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .circ.big{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:32px}
 .zoom{display:block;padding:0;border:0;background:#000;cursor:zoom-in;width:100%}
@@ -410,30 +394,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 
 <main id="v-contacte" class="band view" hidden>
  <div class="wrap">
-  <div class="page-h"><h2>Contacte</h2><p class="lead">Tens dubtes sobre la inscripció, els dorsals o la cursa? Escriu-nos.</p></div>
+  <div class="page-h"><h2>Contacte</h2><p class="lead">Tens dubtes sobre la inscripció, els dorsals o la cursa? Escriu-nos a <a href="mailto:esports@cunit.cat">esports@cunit.cat</a>.</p></div>
   <div class="info">
    <div><h3>Correu electrònic</h3><p><a href="mailto:esports@cunit.cat">esports@cunit.cat</a></p></div>
    <div><h3>Complex Esportiu Els Joncs</h3><p>Avda. Sitges s/n, Cunit<br>Tel. 977 159 266<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Complex+Esportiu+Els+Joncs+Cunit" target="_blank" rel="noopener">Com arribar-hi</a></p></div>
    <div><h3>Inscripcions</h3><p>Online fins al 27 de desembre a les 22:00 h a <a href="https://sportmaniacs.com/es/services/inscription/xxvi-sant-silvestre-de-cunit-2026" target="_blank" rel="noopener">Sportmaniacs</a>.</p></div>
   </div>
-  <form class="cform" id="cform" novalidate>
-   <h3>Envia'ns un missatge</h3>
-   <div class="row2">
-    <label>Nom i cognoms<input name="nom" id="f-nom" required autocomplete="name"></label>
-    <label>Correu electrònic<input name="email" id="f-email" type="email" required autocomplete="email"></label>
-   </div>
-   <div class="row2">
-    <label><span>Telèfon <span class="opt">(opcional)</span></span><input name="telefon" id="f-tel" type="tel" autocomplete="tel"></label>
-    <label>Tema<select name="tema" id="f-tema">
-     <option>Inscripcions</option><option>Recollida de dorsals</option><option>Recorregut i horaris</option><option>Premis i classificacions</option><option>Altres</option>
-    </select></label>
-   </div>
-   <label>Missatge<textarea name="missatge" id="f-msg" rows="5" required></textarea></label>
-   <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-   <label class="chk"><input type="checkbox" id="f-ok" required> Accepto que les meves dades s'utilitzin només per respondre aquesta consulta.</label>
-   <button class="btn" type="submit" id="f-btn">Enviar missatge</button>
-   <p class="fmsg" id="f-out" role="status" aria-live="polite"></p>
-  </form>
  </div>
 </main>
 
@@ -602,32 +568,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 
  // índex del reglament
  document.getElementById('toc').innerHTML=[...document.querySelectorAll('.reg article')].map((a,i)=>`<li><a href="#${a.id}">Art. ${i+1}</a></li>`).join('');
-
-
- // formulari de contacte -> esports@cunit.cat (FormSubmit)
- const f=document.getElementById('cform'),out=document.getElementById('f-out'),btn=document.getElementById('f-btn');
- f.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const req=['f-nom','f-email','f-msg','f-ok'].map(id=>document.getElementById(id));
-  let bad=null;
-  req.forEach(el=>{const ok=el.type==='checkbox'?el.checked:el.checkValidity()&&el.value.trim()!=='';el.setAttribute('aria-invalid',String(!ok));if(!ok&&!bad)bad=el});
-  if(bad){out.className='fmsg err';out.textContent=bad.id==='f-ok'?"Cal acceptar l'ús de les dades per enviar el missatge.":'Revisa els camps marcats en vermell.';bad.focus();return}
-  if(f._honey.value)return;
-  btn.disabled=true;out.className='fmsg';out.textContent='Enviant…';
-  const d=Object.fromEntries(new FormData(f));delete d._honey;
-  d._subject='Web Sant Silvestre Cunit · '+d.tema+' · '+d.nom;d._template='table';d._captcha='false';
-  try{
-   const r=await fetch('https://formsubmit.co/ajax/esports@cunit.cat',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
-   const j=await r.json().catch(()=>({}));
-   if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);
-   f.reset();out.className='fmsg ok';out.textContent='Missatge enviat! Et respondrem a '+d.email+' tan aviat com puguem.';
-  }catch(err){
-   const m=String(err&&err.message||'');
-   out.className='fmsg err';
-   out.textContent=/activat/i.test(m)?"El formulari encara no està activat. Revisa el correu esports@cunit.cat i confirma l'activació de FormSubmit.":"No s'ha pogut enviar ("+m+"). Torna-ho a provar o escriu directament a esports@cunit.cat.";
-  }
-  btn.disabled=false;
- });
 
 
  // mapes ampliables
